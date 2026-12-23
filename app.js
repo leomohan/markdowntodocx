@@ -21,7 +21,9 @@ const fileNameInput = document.getElementById("fileName");
 const docTitleInput = document.getElementById("docTitle");
 const docAuthorInput = document.getElementById("docAuthor");
 const docSubjectInput = document.getElementById("docSubject");
+const previewStatus = document.getElementById("previewStatus");
 const exportButton = document.getElementById("exportDocx");
+const downloadButton = document.getElementById("downloadDocx");
 const sampleButton = document.getElementById("loadSample");
 const fileInput = document.getElementById("markdownFile");
 
@@ -65,8 +67,10 @@ marked.setOptions({
 });
 
 function setStatus(message, isError = false) {
-  status.textContent = message;
-  status.style.color = isError ? "#9f2f2f" : "";
+  [status, previewStatus].forEach((element) => {
+    element.textContent = message;
+    element.style.color = isError ? "#9f2f2f" : "";
+  });
 }
 
 function escapeHtml(value) {
@@ -402,6 +406,7 @@ async function exportDocx() {
   }
 
   exportButton.disabled = true;
+  downloadButton.disabled = true;
   setStatus("Building DOCX file...");
 
   try {
@@ -476,6 +481,7 @@ async function exportDocx() {
     setStatus(`Export failed: ${error.message}`, true);
   } finally {
     exportButton.disabled = false;
+    downloadButton.disabled = false;
   }
 }
 
@@ -511,6 +517,7 @@ fileInput.addEventListener("change", async (event) => {
 
 markdownInput.addEventListener("input", renderPreview);
 exportButton.addEventListener("click", exportDocx);
+downloadButton.addEventListener("click", exportDocx);
 
 markdownInput.value = sampleMarkdown;
 renderPreview();

@@ -93,9 +93,12 @@
           </section>
 
           <section class="panel preview-panel">
-            <div class="panel-heading">
-              <h2>Preview</h2>
-              <p>Rendered HTML preview of the source Markdown.</p>
+            <div class="panel-heading preview-heading">
+              <div>
+                <h2>Preview</h2>
+                <p id="previewStatus">Rendered HTML preview of the source Markdown.</p>
+              </div>
+              <button id="downloadDocx" class="primary-button" type="button">Download DOCX</button>
             </div>
             <article id="preview" class="preview"></article>
           </section>

@@ -13,7 +13,7 @@ A small local web application that converts Markdown into `.docx` files using fr
 - Paste Markdown into a local editor
 - Import `.md`, `.markdown`, or `.txt` files
 - Live HTML preview
-- Export to `.docx`
+- Export pasted or imported Markdown to `.docx`, from the setup panel or the preview panel
 - Add file name, title, author, and subject metadata
 
 ## Run locally
